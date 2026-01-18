@@ -25,6 +25,7 @@
           zsh
           texlab
           texliveFull
+          tex-fmt
         ];
       in {
         devShells.default = pkgs.mkShell {
