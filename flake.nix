@@ -15,9 +15,15 @@
     flake-utils.url = "github:numtide/flake-utils";
   };
 
-  outputs = { self, nixpkgs, flake-utils }:
+  outputs =
+    {
+      self,
+      nixpkgs,
+      flake-utils,
+    }:
 
-    flake-utils.lib.eachDefaultSystem (system:
+    flake-utils.lib.eachDefaultSystem (
+      system:
       let
         # Import nixpkgs for the current system
         pkgs = import nixpkgs { inherit system; };
@@ -26,8 +32,10 @@
           texlab
           texliveFull
           tex-fmt
+          texlivePackages.natbib
         ];
-      in {
+      in
+      {
         devShells.default = pkgs.mkShell {
 
           packages = prodPackages;
@@ -39,5 +47,6 @@
           # Allow unfree packages (by default they are not enabled)
           allowUnfree = false;
         };
-      });
+      }
+    );
 }
